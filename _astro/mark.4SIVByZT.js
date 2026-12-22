@@ -1,0 +1,1 @@
+var e=6/21,t=8.5;function n(t,n,r,i,a=34,o=21){let s=o*e;return[`M${t+a} ${n}H${t+o}C${t+s} ${n} ${t} ${n+s} ${t} ${n+o}V${n+a}`,`M${r-a} ${i}H${r-o}C${r-s} ${i} ${r} ${i-s} ${r} ${i-o}V${i-a}`]}var r=n(0,0,70,70);export{n as i,t as n,r,e as t};

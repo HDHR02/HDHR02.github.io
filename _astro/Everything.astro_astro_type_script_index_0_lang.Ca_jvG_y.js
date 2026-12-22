@@ -1,0 +1,1 @@
+import{n as e}from"./focal.C8bX6c0a.js";var t=[...document.querySelectorAll(`[data-group] dt a`)],n=()=>{let n=t.findLast(e=>e.getBoundingClientRect().top<innerHeight*.5)??t[0];if(n.dataset.frame!==``){for(let e of t)delete e.dataset.frame;n.dataset.frame=``,n.dataset.pad=`14`,e()}};addEventListener(`scroll`,n,{passive:!0}),n();

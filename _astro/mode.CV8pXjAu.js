@@ -1,0 +1,1 @@
+var e=document.documentElement,t=()=>e.dataset.mode,n=document.querySelector(`#mode`),r=()=>n.setAttribute(`aria-pressed`,String(t()===`dark`));n.addEventListener(`click`,()=>{e.dataset.mode=localStorage.mode=t()===`dark`?`light`:`dark`,r(),dispatchEvent(new Event(`mode`))}),r();export{t};

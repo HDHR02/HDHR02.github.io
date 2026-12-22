@@ -1,0 +1,26 @@
+# Yata
+
+> A task manager for Windows, macOS and Linux, with a Rust core and an optional sync server you run yourself. Agents read and change tasks through that server's HTTP API.
+
+In development: no public release yet. Start with "Connect an agent", then "API reference" and "Filters".
+
+## Use the app
+
+- [Getting started](/docs/getting-started.md): Add a first task and find your way around.
+- [Quick add](/docs/quick-add.md): Everything a sentence can say about a task.
+- [Dates and repeats](/docs/dates-and-repeats.md): Dates, deadlines, durations and every kind of repeat.
+- [Filters](/docs/filters.md): The query language behind saved filters and the API.
+- [Shortcuts](/docs/shortcuts.md): Every keyboard shortcut in the app.
+- [Spaces and themes](/docs/spaces-and-themes.md): Give each part of your life its own projects and colors.
+- [Focus and reminders](/docs/focus-and-reminders.md): Time a task, take a break and get told when it matters.
+- [Calendars](/docs/calendars.md): See your calendars beside your tasks, and your tasks in your calendar.
+
+## Connect
+
+- [Sync and server](/docs/sync-and-server.md): Run the sync server on your own machine.
+
+## For agents
+
+- [Connect an agent](/docs/agents.md): Give an AI agent or a script its own access to your tasks.
+- [API reference](/docs/api.md): Every address of the server, with its fields.
+- [Webhooks](/docs/webhooks.md): Let the server call you when a task changes.

@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-ybatimd6><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Filters · Yata</title><meta name="description" content="The query language behind saved filters and the API."><link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="alternate" type="text/plain" href="/llms.txt" title="For agents"><script>
+      document.documentElement.dataset.mode = localStorage.mode ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.style.cssText = sessionStorage.getItem("colors") ?? "";
+    </script><link rel="alternate" type="text/markdown" href="/docs/filters.md"><link rel="stylesheet" href="/_astro/Page.Dhw_Nd1e.css"><style>.docs[data-astro-cid-lpetmyok]{grid-template-columns:230px minmax(0,760px);align-items:start;gap:clamp(40px,7vw,120px);padding-block:clamp(30px,6svh,64px) 110px;display:grid}.menu[data-astro-cid-lpetmyok]{top:calc(var(--nav-h) + 24px);max-height:calc(100svh - var(--nav-h) - 48px);scrollbar-width:thin;position:sticky;overflow-y:auto}summary[data-astro-cid-lpetmyok]{display:none}.menu[data-astro-cid-lpetmyok] h2[data-astro-cid-lpetmyok]{font:750 17px/1.3 var(--display);margin:22px 0 4px}.menu[data-astro-cid-lpetmyok] h2[data-astro-cid-lpetmyok]:first-child{margin-top:0}.menu[data-astro-cid-lpetmyok] ul[data-astro-cid-lpetmyok]{margin:0;padding:0}.menu[data-astro-cid-lpetmyok] a[data-astro-cid-lpetmyok]{color:var(--muted);padding:6px 0;font-size:16px;text-decoration:none;display:block}.menu[data-astro-cid-lpetmyok] a[data-astro-cid-lpetmyok]:hover{color:var(--ink)}.menu[data-astro-cid-lpetmyok] a[data-astro-cid-lpetmyok][aria-current]{color:var(--ink);font-weight:650}.menu[data-astro-cid-lpetmyok] a[data-astro-cid-lpetmyok][aria-current]:after{content:"";background:var(--acc);border-radius:50%;width:.36em;height:.36em;margin-left:.16em;display:inline-block}.after[data-astro-cid-lpetmyok]{flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:64px;display:flex}article[data-astro-cid-lpetmyok] h1{font:850 clamp(42px, 5.4vw, 84px)/.95 var(--display);letter-spacing:-.03em}article[data-astro-cid-lpetmyok] h1+p{color:var(--muted);margin:18px 0 44px;font-size:21px}article[data-astro-cid-lpetmyok] h2{font:800 32px/1.1 var(--display);letter-spacing:-.02em;scroll-margin-top:calc(var(--nav-h) + 20px);margin:56px 0 14px}article[data-astro-cid-lpetmyok] p,article[data-astro-cid-lpetmyok] ul,article[data-astro-cid-lpetmyok] ol{margin:0 0 18px}article[data-astro-cid-lpetmyok] ul:not([class]){padding-left:1.2em;list-style:outside}article[data-astro-cid-lpetmyok] ol{padding-left:1.3em;list-style:decimal}article[data-astro-cid-lpetmyok] li+li{margin-top:7px}article[data-astro-cid-lpetmyok] li::marker{color:var(--acc);font-weight:700}article[data-astro-cid-lpetmyok] a:not(.btn){text-decoration-color:var(--acc);text-underline-offset:4px;text-decoration-thickness:2px}article[data-astro-cid-lpetmyok] code{font:500 .87em/1.5 var(--mono)}article[data-astro-cid-lpetmyok] :not(pre)>code{background:var(--plate);overflow-wrap:anywhere;border-radius:7px;padding:.14em .4em}article[data-astro-cid-lpetmyok] .code{margin:0 0 24px;position:relative}article[data-astro-cid-lpetmyok] pre{border-radius:var(--r);color:#f3f3f5;scrollbar-width:thin;scrollbar-color:#55555c transparent;margin:0;padding:20px 22px;font-size:16px;overflow-x:auto;background:#111114!important}article[data-astro-cid-lpetmyok] .code button{color:#fff;min-height:34px;font:600 14px/1 var(--display);background:#2a2a2f;border-radius:9px;padding:0 12px;position:absolute;top:9px;right:9px}article[data-astro-cid-lpetmyok] .code button:hover{background:var(--acc);color:var(--on-acc)}article[data-astro-cid-lpetmyok] table{border-collapse:collapse;scrollbar-width:thin;width:100%;margin:0 0 24px;display:block;overflow-x:auto}article[data-astro-cid-lpetmyok] th{text-align:left;white-space:nowrap;padding:0 28px 8px 0;font-weight:650}article[data-astro-cid-lpetmyok] td{border-top:1px solid var(--line);vertical-align:top;min-width:9em;padding:10px 28px 10px 0}@media (width<=899px){.docs[data-astro-cid-lpetmyok]{grid-template-columns:minmax(0,1fr);gap:30px}.menu[data-astro-cid-lpetmyok]{border-radius:var(--r);background:var(--plate);max-height:none;padding:0 16px;position:static}summary[data-astro-cid-lpetmyok]{cursor:pointer;min-height:48px;font-weight:650;line-height:48px;display:list-item}.menu[data-astro-cid-lpetmyok] nav[data-astro-cid-lpetmyok]{padding-bottom:16px}.menu[data-astro-cid-lpetmyok] a[data-astro-cid-lpetmyok]{padding:10px 0}}
+</style></head><body data-astro-cid-ybatimd6><a class="skip" href="#main" data-astro-cid-ybatimd6>Skip to content</a><header data-astro-cid-ybatimd6><nav class="wrap" aria-label="Main" data-astro-cid-ybatimd6><a class="home" href="/" data-astro-cid-ybatimd6><svg class="mark" width="30" height="30" viewBox="-6.5 -6.5 83 83" fill="none" aria-hidden="true" data-astro-cid-4pt2nqzy><path d="M34 0H21C6 0 0 6 0 21V34" stroke-width="13" data-astro-cid-4pt2nqzy></path><path d="M36 70H49C64 70 70 64 70 49V36" stroke-width="13" data-astro-cid-4pt2nqzy></path><circle cx="35" cy="35" r="8.5" data-astro-cid-4pt2nqzy></circle></svg>Yata</a><ul data-astro-cid-ybatimd6><li data-astro-cid-ybatimd6><a href="/#everything" data-astro-cid-ybatimd6>Features</a></li><li data-astro-cid-ybatimd6><a href="/agents/" data-astro-cid-ybatimd6>Agents</a></li><li data-astro-cid-ybatimd6><a href="/docs/" aria-current="page" data-astro-cid-ybatimd6>Docs</a></li></ul><div class="tools" data-astro-cid-ybatimd6><button id="mode" type="button" aria-label="Dark mode" title="Light or dark" data-astro-cid-ybatimd6><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" data-astro-cid-ybatimd6><circle cx="12" cy="12" r="9" data-astro-cid-ybatimd6></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" data-astro-cid-ybatimd6></path></svg></button></div><a class="btn try" href="/#app" data-astro-cid-ybatimd6>Try it here</a></nav></header><main id="main" data-astro-cid-ybatimd6><div class="wrap docs" data-astro-cid-lpetmyok><details class="menu" open data-astro-cid-lpetmyok><summary data-astro-cid-lpetmyok>All pages</summary><nav aria-label="Docs" data-astro-cid-lpetmyok><h2 data-astro-cid-lpetmyok>Use the app</h2><ul data-astro-cid-lpetmyok><li data-astro-cid-lpetmyok><a href="/docs/getting-started/" data-astro-cid-lpetmyok>Getting started</a></li><li data-astro-cid-lpetmyok><a href="/docs/quick-add/" data-astro-cid-lpetmyok>Quick add</a></li><li data-astro-cid-lpetmyok><a href="/docs/dates-and-repeats/" data-astro-cid-lpetmyok>Dates and repeats</a></li><li data-astro-cid-lpetmyok><a href="/docs/filters/" aria-current="page" data-astro-cid-lpetmyok>Filters</a></li><li data-astro-cid-lpetmyok><a href="/docs/shortcuts/" data-astro-cid-lpetmyok>Shortcuts</a></li><li data-astro-cid-lpetmyok><a href="/docs/spaces-and-themes/" data-astro-cid-lpetmyok>Spaces and themes</a></li><li data-astro-cid-lpetmyok><a href="/docs/focus-and-reminders/" data-astro-cid-lpetmyok>Focus and reminders</a></li><li data-astro-cid-lpetmyok><a href="/docs/calendars/" data-astro-cid-lpetmyok>Calendars</a></li></ul><h2 data-astro-cid-lpetmyok>Connect</h2><ul data-astro-cid-lpetmyok><li data-astro-cid-lpetmyok><a href="/docs/sync-and-server/" data-astro-cid-lpetmyok>Sync and server</a></li></ul><h2 data-astro-cid-lpetmyok>For agents</h2><ul data-astro-cid-lpetmyok><li data-astro-cid-lpetmyok><a href="/docs/agents/" data-astro-cid-lpetmyok>Connect an agent</a></li><li data-astro-cid-lpetmyok><a href="/docs/api/" data-astro-cid-lpetmyok>API reference</a></li><li data-astro-cid-lpetmyok><a href="/docs/webhooks/" data-astro-cid-lpetmyok>Webhooks</a></li></ul></nav></details><article data-astro-cid-lpetmyok><h1>Filters</h1><p>The query language behind saved filters and the API.</p><p>A filter is a question about your tasks. Save one under <strong>Filters and labels</strong>, or <a href="/#query">try one on the home page</a>. The <a href="/docs/api/">API</a> accepts the same words.</p>
+<h2 id="combine">Combine</h2>
+<table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;</code></td>
+<td>and</td>
+<td><code>today &amp; p1</code></td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td>or</td>
+<td><code>p1 | p2</code></td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td>not</td>
+<td><code>!@errands</code></td>
+</tr>
+<tr>
+<td><code>( )</code></td>
+<td>group</td>
+<td><code>(p1 | p2) &amp; 7 days</code></td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>separate lists</td>
+<td><code>overdue, today</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>&amp;</code> is read before <code>|</code>.</p>
+<h2 id="words">Words</h2>
+<table>
+<thead>
+<tr>
+<th>Write</th>
+<th>Tasks that</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>today</code>, <code>tomorrow</code>, <code>overdue</code></td>
+<td>are due then</td>
+</tr>
+<tr>
+<td><code>7 days</code>, <code>next 3 days</code></td>
+<td>are due within that time</td>
+</tr>
+<tr>
+<td><code>last 7 days</code></td>
+<td>were due in that time</td>
+</tr>
+<tr>
+<td><code>no date</code>, <code>no time</code></td>
+<td>have none</td>
+</tr>
+<tr>
+<td><code>due before: friday</code>, <code>due after: 15 march</code></td>
+<td>are due before or after that day</td>
+</tr>
+<tr>
+<td><code>created: today</code>, <code>created after: 2026-12-01</code></td>
+<td>were created then</td>
+</tr>
+<tr>
+<td><code>recurring</code></td>
+<td>repeat</td>
+</tr>
+<tr>
+<td><code>subtask</code></td>
+<td>belong to another task</td>
+</tr>
+<tr>
+<td><code>p1</code>, <code>p2</code>, <code>p3</code>, <code>p4</code>, <code>no priority</code></td>
+<td>have that priority</td>
+</tr>
+<tr>
+<td><code>#Clients</code></td>
+<td>are in that project</td>
+</tr>
+<tr>
+<td><code>/Next</code></td>
+<td>are in that section</td>
+</tr>
+<tr>
+<td><code>@calls</code>, <code>no labels</code></td>
+<td>have that label, or none</td>
+</tr>
+<tr>
+<td><code>search: invoice</code></td>
+<td>contain that word</td>
+</tr>
+</tbody>
+</table>
+<p><code>*</code> stands for any letters in a name: <code>@home*</code>, <code>#Client*</code>.</p>
+<h2 id="examples">Examples</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>(overdue | today) &amp; !@errands</span></span>
+<span class="line"><span>#Clients &amp; (p1 | no date)</span></span>
+<span class="line"><span>@calls &amp; 7 days</span></span></code></pre>
+<p>A filter with a mistake names the word it didn’t understand and can’t be saved. Deadlines and shared tasks can’t be filtered yet.</p>
+<p class="after" data-astro-cid-lpetmyok><a class="btn" href="/docs/shortcuts/" data-astro-cid-lpetmyok>Next: Shortcuts</a><a href="/docs/filters.md" data-astro-cid-lpetmyok>This page as Markdown</a></p></article></div></main><footer data-astro-cid-ybatimd6><div class="wrap" data-astro-cid-ybatimd6><a class="home" href="/" data-astro-cid-ybatimd6><svg class="mark" width="30" height="30" viewBox="-6.5 -6.5 83 83" fill="none" aria-hidden="true" data-astro-cid-4pt2nqzy><path d="M34 0H21C6 0 0 6 0 21V34" stroke-width="13" data-astro-cid-4pt2nqzy></path><path d="M36 70H49C64 70 70 64 70 49V36" stroke-width="13" data-astro-cid-4pt2nqzy></path><circle cx="35" cy="35" r="8.5" data-astro-cid-4pt2nqzy></circle></svg>Yata</a><p data-astro-cid-ybatimd6>Version 0.1.11, in development.</p><ul data-astro-cid-ybatimd6><li data-astro-cid-ybatimd6><a href="/#everything" data-astro-cid-ybatimd6>Features</a></li><li data-astro-cid-ybatimd6><a href="/agents/" data-astro-cid-ybatimd6>Agents</a></li><li data-astro-cid-ybatimd6><a href="/docs/" data-astro-cid-ybatimd6>Docs</a></li><li data-astro-cid-ybatimd6><a href="/llms.txt" data-astro-cid-ybatimd6>llms.txt</a></li></ul></div></footer><script type="module" src="/_astro/Page.astro_astro_type_script_index_0_lang.wgvZcM7Q.js"></script></body></html><script type="module">var e=document.querySelector(`.menu`);matchMedia(`(max-width: 899px)`).matches&&(e.open=!1);for(let e of document.querySelectorAll(`article table`))e.scrollWidth>e.clientWidth&&(e.tabIndex=0);for(let e of document.querySelectorAll(`article pre`)){let t=document.createElement(`button`);t.type=`button`,t.textContent=`Copy`,t.addEventListener(`click`,async()=>{await navigator.clipboard.writeText(e.querySelector(`code`).innerText),t.textContent=`Copied`,setTimeout(()=>t.textContent=`Copy`,1500)});let n=document.createElement(`div`);n.className=`code`,e.replaceWith(n),n.append(e,t)}</script>

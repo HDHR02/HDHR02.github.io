@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/layers.kJYkfIB6.js","_astro/mark.4SIVByZT.js","_astro/app.B0IUgOp9.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper.DujfdzVc.js";var t=document.querySelector(`.rust`);new IntersectionObserver(([n],r)=>{n.isIntersecting&&(r.disconnect(),e(()=>import(`./layers.kJYkfIB6.js`).then(e=>e.start(t)),__vite__mapDeps([0,1,2])))},{rootMargin:`100% 0px`}).observe(t);
